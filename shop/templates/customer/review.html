@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>Xác nhận thông tin</h2>
+<p>{{ f.name }} • {{ f.phone }}<br>Nhận: {{ f.address }}{% if f.ship_address %}<br>Giao tới: {{ f.ship_address }}{% endif %}{% if f.note %}<br>Ghi chú: {{ f.note }}{% endif %}</p>
+<table>{% for l in lines %}<tr><td>{{ l.p.name }} x{{ l.qty }}</td><td>{{ (l.unit*l.qty)|vnd }}</td></tr>{% endfor %}</table><p class="price">Tổng: {{ total|vnd }}</p>
+<form method="post" action="/checkout/place">{{ csrf() }}<button>Đặt hàng & thanh toán</button> <a class="btn" href="/cart">Sửa lại</a></form></div>{% endblock %}

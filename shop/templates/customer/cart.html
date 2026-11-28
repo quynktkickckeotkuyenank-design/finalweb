@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>Giỏ hàng</h2>{% if lines %}
+<form method="post">{{ csrf() }}<table>{% for l in lines %}<tr><td>{{ l.p.name }}</td><td>{{ l.unit|vnd }}</td><td><input type="number" min="0" max="99" name="q_{{ l.p.id }}" value="{{ l.qty }}" style="width:80px"></td><td>{{ (l.unit*l.qty)|vnd }}</td></tr>{% endfor %}</table>
+<p class="small">Đặt số lượng 0 để xóa sản phẩm.</p><button>Cập nhật giỏ</button></form><p class="price">Tổng: {{ total|vnd }}</p>
+<form method="post" action="/checkout/review">{{ csrf() }}<input name="name" placeholder="Họ tên" required><input name="phone" placeholder="Số điện thoại" required><input name="address" placeholder="Địa chỉ nhận hàng" required>
+<input name="ship_address" placeholder="Địa chỉ giao hàng mới (nếu cần đổi)"><input name="note" placeholder="Ghi chú đơn hàng"><button>Xem lại thông tin</button></form>{% else %}<p>Giỏ hàng đang trống 🧺</p>{% endif %}</div>{% endblock %}

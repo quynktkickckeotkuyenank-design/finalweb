@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOOPISHOP</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><h1>NOOPISHOP</h1><p>✦ tiệm squishy cổ tích ✦</p>
+<nav><a class="btn" href="{{ url_for('customer.shop') }}">Sản phẩm</a><a class="btn" href="{{ url_for('customer.cart') }}">Giỏ hàng ({{ cart_count }})</a>
+<a class="btn" href="{{ url_for('customer.track') }}">Tra cứu đơn hàng</a><a class="btn" href="{{ url_for('admin.dashboard') }}">Quản trị</a></nav></header>
+<main>{% for m in get_flashed_messages() %}<div class="note">{{ m }}</div> {% endfor %}{% block body %}{% endblock %}</main>
+<footer>{% for n, u in SOCIAL.items() %}<a href="{{ u }}" target="_blank" rel="noopener">{{ n }}</a>{% endfor %}<p class="small">© NOOPISHOP</p></footer></body></html>

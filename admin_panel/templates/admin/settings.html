@@ -1,0 +1,2 @@
+{% extends "admin/base.html" %}{% block body %}<form class="card" method="post">{{ csrf() }}<h3>Tỉ giá & ngân hàng</h3>
+<input name="cny_rate" value="{{ s('cny_rate') }}" placeholder="1¥ = ? đồng"><input name="bank_bin" value="{{ s('bank_bin') }}" placeholder="Mã/BIN ngân hàng VietQR (vd BIDV)"><input name="bank_acc" value="{{ s('bank_acc') }}" placeholder="Số tài khoản"><input name="bank_name" value="{{ s('bank_name') }}" placeholder="Tên chủ TK"><input name="bank_branch" value="{{ s('bank_branch') }}" placeholder="Chi nhánh"><button>Lưu</button></form>{% endblock %}

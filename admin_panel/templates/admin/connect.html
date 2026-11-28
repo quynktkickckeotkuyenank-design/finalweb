@@ -1,0 +1,6 @@
+{% extends "admin/base.html" %}{% block body %}<div class="card"><h3>{{ 'Kết nối thanh toán (SePay / VietQR)' if kind == 'payment' else 'Kết nối SPX' }}
+<span class="tag {{ '' if ok else 'pre' }}">{{ 'Đã kết nối' if ok else 'Chưa kết nối' }}</span></h3>
+{% if kind == 'payment' %}<p>Webhook URL điền vào SePay: <b>https://TÊN-BẠN.pythonanywhere.com/webhook/sepay</b></p><p>Đặt biến môi trường <b>SEPAY_API_KEY</b> (cùng giá trị với API Key khi tạo webhook trên SePay). Xem docs/PAYMENT_SETUP.md.</p>
+<p class="small">Chưa kết nối thì khách sẽ luôn thấy "đang chờ thanh toán" — web không tự xác nhận thanh toán.</p>
+{% else %}<p>Đặt biến môi trường <b>SPX_APP_ID</b>, <b>SPX_SECRET</b> khi đã được SPX cấp API. Viết phần gọi API trong <b>integrations/shipping/spx.py</b>. Xem docs/SPX_SETUP.md.</p>
+<p class="small">Hiện tại nhập mã vận đơn thủ công ở trang Đơn hàng.</p>{% endif %}</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h2>Tra cứu đơn hàng</h2><form method="post">{{ csrf() }}<input name="code" placeholder="Mã đơn hoặc mã vận đơn SPX" required><input name="phone" placeholder="Số điện thoại đặt hàng" required><button>Tra cứu</button></form>
+{% if o %}<hr><p><b>{{ o.id }}</b> • {{ o.created }}<br>Tổng: {{ o.total|vnd }} • Thanh toán: {{ 'Đã thanh toán' if o.pay_status == 'paid' else 'Chưa thanh toán' }}<br>
+Xử lý: {{ o.status }}<br>Mã vận đơn SPX: {{ o.tracking or 'chưa có' }}</p><p>{% for i in items %}{{ i.name }} x{{ i.qty }}<br>{% endfor %}</p>
+<h4>Lịch sử</h4>{% for e in ev %}<div class="small">{{ e.at }} – {{ e.text }}</div>{% endfor %}
+<p class="small">Trạng thái do shop cập nhật thủ công, chưa đồng bộ tự động từ SPX.</p>{% endif %}</div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}{% block body %}{% for x in os %}{% set o = x.o %}<div class="card"><b>{{ o.id }}</b> • {{ o.created }} • {{ o.total|vnd }} • {{ 'ĐÃ THANH TOÁN' if o.pay_status == 'paid' else 'chưa thanh toán' }}
+<p>{{ o.name }} • {{ o.phone }}<br>{{ o.ship_address or o.address }}{% if o.note %}<br>Ghi chú: {{ o.note }}{% endif %}<br>{% for i in x.items %}{{ i.name }} x{{ i.qty }}; {% endfor %}</p>
+<form method="post" action="/admin/orders/{{ o.id }}/update">{{ csrf() }}<select name="status">{% for s in statuses %}<option {{ 'selected' if s == o.status }}>{{ s }}</option>{% endfor %}</select>
+<input name="tracking" placeholder="Mã vận đơn SPX (nhập tay)" value="{{ o.tracking }}"><input name="actual_kg" type="number" step="0.01" min="0" placeholder="Khối lượng thực tế (kg)" value="{{ o.actual_kg if o.actual_kg is not none }}"><button>Lưu</button></form>
+<form method="post" action="/admin/orders/{{ o.id }}/spx">{{ csrf() }}<button>Xuất đơn SPX</button></form></div>{% else %}<p>Chưa có đơn.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}{% block body %}
+<form class="card" method="post" action="/admin/products/save" enctype="multipart/form-data">{{ csrf() }}<h3>{{ 'Sửa' if edit else 'Thêm' }} sản phẩm</h3>{% if edit %}<input type="hidden" name="id" value="{{ edit.id }}">{% endif %}
+<input name="name" placeholder="Tên sản phẩm" value="{{ edit.name if edit }}" required><input name="category" placeholder="Phân loại (tự tạo danh mục)" value="{{ edit.category if edit }}" required>
+<input name="cost_cny" type="number" step="0.01" min="0" placeholder="Giá nhập (¥ CNY)" value="{{ edit.cost_cny if edit }}" required>
+<input name="weight_kg" type="number" step="0.01" min="0" placeholder="Khối lượng (kg) – nhập 0 nếu không tính cân" value="{{ edit.weight_kg if edit }}" required>
+<input name="stock" type="number" min="0" placeholder="Tồn kho" value="{{ edit.stock if edit else 0 }}" required><textarea name="description" placeholder="Mô tả" style="width:100%">{{ edit.description if edit }}</textarea>
+<select name="status"><option value="instock" {{ 'selected' if edit and edit.status == 'instock' }}>IN STOCK</option><option value="preorder" {{ 'selected' if edit and edit.status == 'preorder' }}>PRE-ORDER</option></select>
+<input type="file" name="images" accept="image/*" multiple><p class="small">Giá bán = ¥ × tỉ giá ({{ rate }}) + 4.000đ + tiền cân (làm tròn lên 1.000đ của kg × 33.000). Giá luôn được tính lại từ dữ liệu gốc.</p><button>Lưu</button></form>
+<div class="card" style="overflow:auto"><table><tr><th>SP</th><th>Loại</th><th>Công thức</th><th>Giá bán</th><th>Kho</th><th></th></tr>{% for x in ps %}<tr><td>{{ x.p.name }}{{ ' (ẩn)' if not x.p.active }}</td><td>{{ x.p.category }}</td>
+<td>{{ x.pp.base|vnd }} + {{ x.pp.fixed|vnd }} + {{ x.pp.weight_fee|vnd }} ({{ x.p.weight_kg }}kg)</td><td><b>{{ x.pp.price|vnd }}</b></td><td>{{ x.p.status }} / {{ x.p.stock }}</td>
+<td><a href="?edit={{ x.p.id }}">Sửa</a> <form method="post" action="/admin/products/{{ x.p.id }}/toggle" style="display:inline">{{ csrf() }}<button>Ẩn/Hiện</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

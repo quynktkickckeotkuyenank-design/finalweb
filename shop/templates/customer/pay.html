@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<div class="card" style="text-align:center" id="box">
+{% if o.pay_status == 'paid' %}{% include "customer/_ok.html" %}{% else %}
+<h2>Quét mã để thanh toán</h2><img src="{{ qr }}" alt="VietQR" style="max-width:260px;width:100%">
+<p><b>{{ s('bank_name') }}</b><br>{{ s('bank_acc') }} • {{ s('bank_branch') }}<br>Nội dung CK (giữ nguyên): <b>{{ o.id }}</b><br>Số tiền: <b>{{ o.total|vnd }}</b></p>
+<span class="note">⏳ Đang chờ thanh toán — trang tự cập nhật khi ngân hàng báo đã nhận tiền</span>
+<script>const t=setInterval(async()=>{try{const r=await (await fetch("{{ url_for('customer.pay_status', oid=o.id) }}")).json();if(r.paid){clearInterval(t);location.reload()}}catch(e){}},5000)</script>{% endif %}</div>{% endblock %}

@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOOPISHOP • Quản trị</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<header><h1 style="font-size:1.6rem">NOOPISHOP • Quản trị</h1>{% if session.get('admin') %}{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<div class="note">{{ m }}</div> {% endfor %}{% block body %}{% endblock %}</main></body></html>

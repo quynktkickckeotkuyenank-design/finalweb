@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}{% block body %}
+<form class="card">Từ <input type="date" name="from" value="{{ d1 }}"> đến <input type="date" name="to" value="{{ d2 }}"><button>Lọc</button></form>
+<div class="kpi"><div>Tổng đơn<b>{{ k.total }}</b></div><div>Đơn mới / chờ XN<b>{{ k.new }}</b></div><div>Đã thanh toán<b>{{ k.paid }}</b></div><div>Đang giao<b>{{ k.shipping }}</b></div><div>Hoàn thành<b>{{ k.done }}</b></div><div>Đã hủy<b>{{ k.cancel }}</b></div><div>SP đã bán<b>{{ r.qty }}</b></div></div>
+<div class="card"><h3>Doanh thu & lợi nhuận (đơn đã thanh toán, chưa hủy)</h3><table>
+<tr><td>Doanh thu</td><td>{{ r.rev|vnd }}</td></tr><tr><td>Giá vốn</td><td>{{ r.cost|vnd }}</td></tr><tr><td>Lợi nhuận gộp (DT − vốn)</td><td>{{ r.gross|vnd }}</td></tr>
+<tr><td>Phí cân mặc định (4.000đ/sp)</td><td>{{ r.fixed|vnd }}</td></tr><tr><td>Phí cân theo kg (dự kiến)</td><td>{{ r.wf|vnd }}</td></tr><tr><td><b>Lợi nhuận sau phí</b></td><td><b>{{ r.net|vnd }}</b></td></tr></table>
+<p class="small">Phí vận chuyển thực trả cho SPX và chi phí khác chưa ghi nhận nên chưa được trừ.</p></div>
+<div class="card"><h3>Báo cáo cân nặng</h3><table><tr><td>Tổng kg đã nhập</td><td>{{ r.kg }} kg</td></tr><tr><td>Tiền cân dự kiến</td><td>{{ r.wf|vnd }}</td></tr><tr><td>Tiền cân thực tế (đơn đã nhập cân)</td><td>{{ r.actual|vnd }}</td></tr><tr><td>Đơn chưa nhập cân</td><td>{{ r.no_w }}</td></tr></table>
+<p class="small">Chênh lệch chỉ có ý nghĩa khi mọi đơn đã nhập cân.</p></div>{% endblock %}
